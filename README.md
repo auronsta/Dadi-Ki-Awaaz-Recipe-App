@@ -10,6 +10,9 @@ Built by **Anurag Kumar Singh** for **WeMakeDevs x AWS Winter Hacks**.
 ![Strands Agents](https://img.shields.io/badge/Agent-Strands%20Agents%20%2B%20Bedrock-ea580c)
 ![AWS SAM](https://img.shields.io/badge/IaC-AWS%20SAM-c2410c)
 ![Tests](https://img.shields.io/badge/Pytest-9%2F9%20Passing-16a34a)
+![Demo Video](https://img.shields.io/badge/Demo%20Video-2m%2033s-ea580c)
+
+> **Demo Video:** Watch **[docs/dadi-ki-awaaz-demo.mp4](docs/dadi-ki-awaaz-demo.mp4)** (2 min 33 sec, 720p — intro for Anurag Kumar Singh, problem, live Chrome demo, architecture, AWS code walkthrough, and learnings, with Indian English male voiceover).
 
 > **Honest status note:** All core frontend features, offline demo mode with real 51.6s spoken audio, Pydantic schema, Strands Agents workflow, Lambda handlers, AWS SAM template (`backend/template.yaml`), and Amplify build spec (`frontend/amplify.yml`) are built and verified locally (**9/9 pytest passing**, `npm run typecheck && npm run build` passing). **No live AWS stack or Amplify URL is deployed from this repository yet.**
 
@@ -219,6 +222,7 @@ dadi-ki-awaaz/
 │   │   └── shared/                  # schema, transcribe_parser, agent, aws_utils
 │   └── tests/                       # 9 pytest unit tests (schema, agent retry, handlers, SAM YAML)
 ├── docs/
+│   ├── dadi-ki-awaaz-demo.mp4       # 2m 33s narrated walkthrough & live Chrome demo
 │   ├── AWS_USAGE.md                 # Strictly factual AWS audit & evidence table
 │   ├── SUBMISSION_FORM.md           # Copy-paste hackathon submission answers
 │   └── DEMO_AWS_SEGMENT.md          # 38s demo video script & screen cues
@@ -296,6 +300,7 @@ Accept the default region (`ap-south-1`) and `BedrockModelId`. Copy the `ApiUrl`
 
 | Document | Purpose |
 | --- | --- |
+| [docs/dadi-ki-awaaz-demo.mp4](docs/dadi-ki-awaaz-demo.mp4) | 2 min 33 sec narrated demo video (intro, live Chrome demo, architecture, AWS code proof, learnings). |
 | [docs/AWS_USAGE.md](docs/AWS_USAGE.md) | Full evidence-based inventory of AWS services, open-source tools, IAM notes, and gaps. |
 | [docs/SUBMISSION_FORM.md](docs/SUBMISSION_FORM.md) | Copy-paste answers for the hackathon submission form. |
 | [docs/DEMO_AWS_SEGMENT.md](docs/DEMO_AWS_SEGMENT.md) | 30–45s spoken script and console shot list for the demo video. |
