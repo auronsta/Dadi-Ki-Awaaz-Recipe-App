@@ -1,0 +1,25 @@
+# OS & editor
+.DS_Store
+*.swp
+
+# Env & secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Frontend / Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/tsconfig.tsbuildinfo
+
+# Backend / Python
+backend/.venv/
+backend/.pytest_cache/
+**/__pycache__/
+*.py[cod]
+
+# AWS SAM
+backend/.aws-sam/
+backend/samconfig.toml

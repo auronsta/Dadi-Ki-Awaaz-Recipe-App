@@ -1,0 +1,191 @@
+{
+  "title": "Dadi's Gajar ka Halwa",
+  "servings_guess": "4–6 bowls",
+  "ingredients": [
+    {
+      "name": "Red winter carrots (gaajar)",
+      "spoken_phrase": "ek kilo laal gajar",
+      "estimated_amount": {
+        "low": 950,
+        "high": 1050,
+        "unit": "g"
+      },
+      "confidence": 0.95,
+      "needs_confirmation": false,
+      "audio_start_ms": 0,
+      "audio_end_ms": 7527
+    },
+    {
+      "name": "Desi ghee",
+      "spoken_phrase": "thoda sa desi ghee",
+      "estimated_amount": {
+        "low": 2,
+        "high": 4,
+        "unit": "tbsp"
+      },
+      "confidence": 0.45,
+      "needs_confirmation": true,
+      "audio_start_ms": 7877,
+      "audio_end_ms": 15891
+    },
+    {
+      "name": "Full-cream milk (doodh)",
+      "spoken_phrase": "do glass full cream doodh",
+      "estimated_amount": {
+        "low": 500,
+        "high": 600,
+        "unit": "ml"
+      },
+      "confidence": 0.72,
+      "needs_confirmation": false,
+      "audio_start_ms": 24951,
+      "audio_end_ms": 33406
+    },
+    {
+      "name": "Sugar (cheeni)",
+      "spoken_phrase": "andaaz se cheeni",
+      "estimated_amount": {
+        "low": 80,
+        "high": 150,
+        "unit": "g"
+      },
+      "confidence": 0.35,
+      "needs_confirmation": true,
+      "audio_start_ms": 33756,
+      "audio_end_ms": 42551
+    },
+    {
+      "name": "Roasted cashews & almonds (kaju badaam)",
+      "spoken_phrase": "ek mutthi bhune hue kaju badaam",
+      "estimated_amount": {
+        "low": 25,
+        "high": 40,
+        "unit": "g"
+      },
+      "confidence": 0.52,
+      "needs_confirmation": true,
+      "audio_start_ms": 42901,
+      "audio_end_ms": 51612
+    },
+    {
+      "name": "Cardamom powder (elaichi)",
+      "spoken_phrase": "chutki bhar elaichi powder",
+      "estimated_amount": {
+        "low": 0.25,
+        "high": 0.5,
+        "unit": "tsp"
+      },
+      "confidence": 0.55,
+      "needs_confirmation": true,
+      "audio_start_ms": 42901,
+      "audio_end_ms": 51612
+    }
+  ],
+  "steps": [
+    {
+      "order": 1,
+      "instruction_en": "Hello dear! Today we are making real winter gajar ka halwa. Wash and grate one kilo of red carrots.",
+      "instruction_hinglish": "Namaste beta! Aaj sardiyon ka asli gajar ka halwa banate hain. Iske liye ek kilo laal gajar dhokar kaddukas kar lo.",
+      "cues": [
+        {
+          "type": "look",
+          "text": "Use deep red winter carrots, grated coarsely so they hold texture."
+        }
+      ],
+      "timer_seconds": null,
+      "audio_start_ms": 0,
+      "audio_end_ms": 7527
+    },
+    {
+      "order": 2,
+      "instruction_en": "Heat a heavy-bottomed kadhai and add a little desi ghee. It is ready when melted and lightly fragrant.",
+      "instruction_hinglish": "Ab bhaari tale ki kadhai garam karo aur usmein thoda sa desi ghee dalo. Ghee pighalkar halki khushboo dene lage to samjho taiyaar hai.",
+      "cues": [
+        {
+          "type": "smell",
+          "text": "Wait for a warm, nutty aroma from the melted ghee."
+        },
+        {
+          "type": "sound",
+          "text": "Ghee should shimmer quietly, not smoke or crackle loudly."
+        }
+      ],
+      "timer_seconds": 60,
+      "audio_start_ms": 7877,
+      "audio_end_ms": 15891
+    },
+    {
+      "order": 3,
+      "instruction_en": "Add the grated carrots and sauté on low-medium heat for 8 to 10 minutes until the raw smell fades and the colour turns glossy.",
+      "instruction_hinglish": "Ismein kaddukas ki hui gajar daalkar 8 se 10 minute dheemi aanch par bhoono, jab tak kacchi mehak chali jaaye aur rang halka chamkila ho jaaye.",
+      "cues": [
+        {
+          "type": "look",
+          "text": "Carrots turn a glossy, deeper orange-red and shrink slightly."
+        },
+        {
+          "type": "smell",
+          "text": "The raw earthy carrot smell fades into a sweet cooked aroma."
+        }
+      ],
+      "timer_seconds": 540,
+      "audio_start_ms": 16241,
+      "audio_end_ms": 24601
+    },
+    {
+      "order": 4,
+      "instruction_en": "Pour in two full glasses of full-cream milk and bring to a boil. Simmer on low for 20 minutes, stirring occasionally.",
+      "instruction_hinglish": "Ab ismein poora do glass full cream doodh dalo aur ubaal aane do. Phir aanch dheemi karke 20 minute pakao, beech beech mein chalate rehna.",
+      "cues": [
+        {
+          "type": "look",
+          "text": "Cook until the milk reduces almost completely and looks thick around the edges."
+        },
+        {
+          "type": "sound",
+          "text": "Simmer drops from a rolling boil to soft, slow bubbles."
+        }
+      ],
+      "timer_seconds": 1200,
+      "audio_start_ms": 24951,
+      "audio_end_ms": 33406
+    },
+    {
+      "order": 5,
+      "instruction_en": "Once the milk has nearly dried up, add sugar to taste and mix well. Cook 5 more minutes until the carrots feel soft when pressed.",
+      "instruction_hinglish": "Jab doodh sookhne lage, tab andaaz se cheeni dalo aur acche se milao. 5 minute aur pakao jab tak gajar haath se dabane par mulayam lage.",
+      "cues": [
+        {
+          "type": "touch",
+          "text": "Press a cooled strand between fingers—it should mash easily without crunch."
+        },
+        {
+          "type": "look",
+          "text": "Sugar briefly loosens the halwa before turning it rich and shiny."
+        }
+      ],
+      "timer_seconds": 300,
+      "audio_start_ms": 33756,
+      "audio_end_ms": 42551
+    },
+    {
+      "order": 6,
+      "instruction_en": "Finish with a handful of roasted cashews and almonds plus a pinch of cardamom powder. Stir for 2 minutes until ghee separates at the edges, then serve hot.",
+      "instruction_hinglish": "Aakhir mein ek mutthi bhune hue kaju badaam aur chutki bhar elaichi powder dalo. Do minute chalao, ghee kinaare chhod de to garma garam paroso.",
+      "cues": [
+        {
+          "type": "look",
+          "text": "Tiny beads of ghee glisten along the edges of the kadhai."
+        },
+        {
+          "type": "smell",
+          "text": "Fresh cardamom aroma rises immediately as you stir it in."
+        }
+      ],
+      "timer_seconds": 120,
+      "audio_start_ms": 42901,
+      "audio_end_ms": 51612
+    }
+  ],
+  "ask_dadi_message": "Namaste Dadi! Aapki Gajar ka Halwa recording se recipe likh li hai, bas 4 chhoti cheezein confirm karni thi:\n1. 'Thoda sa desi ghee' — lagbhag 2 ya 4 bade chammach?\n2. 'Andaaz se cheeni' — 1 kilo gajar ke liye aadha cup ya thodi zyada?\n3. 'Ek mutthi kaju badaam' — kitne gram ya kitni mutthi dalu, aur kishmish bhi dalni hai kya?\n4. 'Chutki bhar elaichi' — aadha chhota chammach kaafi hoga kya?\nBata do to aapke jaisa perfect halwa banau!"
+}

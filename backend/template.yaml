@@ -1,0 +1,234 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Dadi ki Awaaz — Hinglish voice-to-recipe serverless backend (WeMakeDevs x AWS Winter Hacks).
+
+Parameters:
+  AwsRegionParam:
+    Type: String
+    Default: ap-south-1
+    Description: AWS region for Amazon Bedrock calls.
+  BedrockModelId:
+    Type: String
+    Default: apac.anthropic.claude-3-5-sonnet-20241022-v2:0
+    Description: Bedrock model or inference profile ID used by the Strands agent.
+  AllowedOrigin:
+    Type: String
+    Default: '*'
+    Description: CORS allowed origin for the HTTP API and S3 bucket (set Amplify domain in prod).
+
+Globals:
+  Function:
+    Runtime: python3.12
+    CodeUri: src/
+    MemorySize: 512
+    Timeout: 29
+    Architectures:
+      - arm64
+    Environment:
+      Variables:
+        AUDIO_BUCKET: !Ref AudioBucket
+        RECIPES_TABLE: !Ref RecipesTable
+        BEDROCK_MODEL_ID: !Ref BedrockModelId
+        BEDROCK_REGION: !Ref AwsRegionParam
+
+Resources:
+  AudioBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      CorsConfiguration:
+        CorsRules:
+          - AllowedOrigins:
+              - !Ref AllowedOrigin
+            AllowedMethods:
+              - GET
+              - PUT
+              - HEAD
+            AllowedHeaders:
+              - '*'
+            MaxAge: 3600
+      LifecycleConfiguration:
+        Rules:
+          - Id: ExpireHackathonClips
+            Status: Enabled
+            ExpirationInDays: 30
+
+  RecipesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: recipe_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: recipe_id
+          KeyType: HASH
+
+  HttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins:
+          - !Ref AllowedOrigin
+        AllowMethods:
+          - GET
+          - POST
+          - OPTIONS
+        AllowHeaders:
+          - Content-Type
+
+  UploadUrlFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: handlers.upload_url.handler
+      Policies:
+        - Statement:
+            - Sid: PresignUploadOnly
+              Effect: Allow
+              Action:
+                - s3:PutObject
+              Resource: !Sub '${AudioBucket.Arn}/uploads/*'
+      Events:
+        PostUploadUrl:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: /upload-url
+            Method: POST
+
+  CreateRecipeFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: handlers.create_recipe.handler
+      Policies:
+        - Statement:
+            - Sid: WriteRecipeRecord
+              Effect: Allow
+              Action:
+                - dynamodb:PutItem
+                - dynamodb:UpdateItem
+              Resource: !GetAtt RecipesTable.Arn
+            - Sid: StartTranscribeJob
+              Effect: Allow
+              Action:
+                - transcribe:StartTranscriptionJob
+              Resource: '*'
+            - Sid: ReadUploadAndWriteTranscript
+              Effect: Allow
+              Action:
+                - s3:GetObject
+              Resource: !Sub '${AudioBucket.Arn}/uploads/*'
+            - Sid: PutTranscript
+              Effect: Allow
+              Action:
+                - s3:PutObject
+              Resource: !Sub '${AudioBucket.Arn}/transcripts/*'
+      Events:
+        PostRecipes:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: /recipes
+            Method: POST
+
+  ProcessRecipeFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: handlers.process_recipe.handler
+      Timeout: 180
+      MemorySize: 1024
+      Policies:
+        - Statement:
+            - Sid: ReadTranscript
+              Effect: Allow
+              Action:
+                - s3:GetObject
+              Resource: !Sub '${AudioBucket.Arn}/transcripts/*'
+            - Sid: UpdateRecipeStatus
+              Effect: Allow
+              Action:
+                - dynamodb:UpdateItem
+              Resource: !GetAtt RecipesTable.Arn
+            - Sid: InvokeBedrockModel
+              Effect: Allow
+              Action:
+                - bedrock:InvokeModel
+                - bedrock:InvokeModelWithResponseStream
+              Resource:
+                - !Sub 'arn:aws:bedrock:${AwsRegionParam}::foundation-model/*'
+                - !Sub 'arn:aws:bedrock:${AwsRegionParam}:${AWS::AccountId}:inference-profile/*'
+      Events:
+        TranscribeStateChange:
+          Type: EventBridgeRule
+          Properties:
+            Pattern:
+              source:
+                - aws.transcribe
+              detail-type:
+                - Transcribe Job State Change
+              detail:
+                TranscriptionJobName:
+                  - prefix: dadi-
+                TranscriptionJobStatus:
+                  - COMPLETED
+                  - FAILED
+
+  GetRecipeFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: handlers.get_recipe.handler
+      Environment:
+        Variables:
+          PROCESSOR_FUNCTION_NAME: !Ref ProcessRecipeFunction
+      Policies:
+        - Statement:
+            - Sid: ReadAndFailRecipe
+              Effect: Allow
+              Action:
+                - dynamodb:GetItem
+                - dynamodb:UpdateItem
+              Resource: !GetAtt RecipesTable.Arn
+            - Sid: PresignAudioPlayback
+              Effect: Allow
+              Action:
+                - s3:GetObject
+              Resource: !Sub '${AudioBucket.Arn}/uploads/*'
+            - Sid: PollTranscribeFallback
+              Effect: Allow
+              Action:
+                - transcribe:GetTranscriptionJob
+              Resource: '*'
+            - Sid: InvokeProcessorFallback
+              Effect: Allow
+              Action:
+                - lambda:InvokeFunction
+              Resource: !GetAtt ProcessRecipeFunction.Arn
+      Events:
+        GetRecipe:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: /recipes/{id}
+            Method: GET
+
+Outputs:
+  ApiUrl:
+    Description: Base URL for the Dadi ki Awaaz HTTP API.
+    Value: !Sub 'https://${HttpApi}.execute-api.${AWS::Region}.amazonaws.com'
+  AudioBucketName:
+    Description: S3 bucket storing uploaded audio clips and Transcribe JSON outputs.
+    Value: !Ref AudioBucket
+  RecipesTableName:
+    Description: DynamoDB table storing recipe status and structured recipes.
+    Value: !Ref RecipesTable
+  ProcessRecipeFunctionArn:
+    Description: Async Strands Agents processor Lambda ARN.
+    Value: !GetAtt ProcessRecipeFunction.Arn

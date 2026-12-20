@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+:root {
+  --cream: #fff8ee;
+  --cream-soft: #fffdf9;
+  --saffron: #c2410c;
+  --saffron-deep: #9a3412;
+  --turmeric: #d97706;
+  --ink: #2b1810;
+  --ink-muted: #6b4c3b;
+  --border-warm: #eadcc9;
+}
+
+html,
+body {
+  background-color: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 12% 0%, rgba(234, 88, 12, 0.08), transparent 42%),
+    radial-gradient(circle at 92% 10%, rgba(217, 119, 6, 0.09), transparent 36%);
+}
+
+button,
+a {
+  touch-action: manipulation;
+}
