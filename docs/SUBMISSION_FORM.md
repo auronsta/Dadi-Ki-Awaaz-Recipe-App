@@ -37,4 +37,4 @@ Strands Agents (strands-agents Python SDK), AWS SAM (template.yaml / SAM CLI wor
 ## Links (replace placeholders after deploying)
 
 - **Live link:** `<DEPLOYED_AMPLIFY_URL>` *(not deployed yet)*
-- **Repo link:** `https://github.com/Anurag-M1/Dadi-Ki-Awaaz-Recipe-App`
+- **Repo link:** `https://github.com/auronsta/Dadi-Ki-Awaaz-Recipe-App`
